@@ -5,6 +5,6 @@ This page will contain some chaotic notes on Babel.
 On the road map:
 
 * non-European numerals
-* Thai h&j
+* Thai h&j in luatex
 * Bidi in pdftex (which is, after all, the same as XeTeX) 
 * Bidi layout (lists, footnotes, etc.)
