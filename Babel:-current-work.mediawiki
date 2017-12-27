@@ -6,3 +6,5 @@ On the road map:
 * Thai h&j in luatex
 * Bidi in pdftex (which is, after all, the same as XeTeX) 
 * Bidi layout (lists, footnotes, etc.)
+
+Version 3.16 will be released in January 2018. I hope by the middle of that year most of the basic work on complex scripts will be finished. Another task is refactoring (for example, many parts of the ini loader should be rewritten).
