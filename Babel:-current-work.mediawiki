@@ -2,9 +2,11 @@ This page will contain some chaotic notes on Babel.
 
 On the road map:
 
-* non-European numerals
+* non-European numerals. As of May 2018 the basic support is almost finished and it will be released soon, with 2 macros: \(language)digits{ and \(language)counter. Handling on numerals at the node level in luatex will follow.
 * Thai h&j in luatex
 * Bidi in pdftex (which is, after all, the same as XeTeX) 
-* Bidi layout (lists, footnotes, etc.)
+* Bidi layout (lists, footnotes, etc.). Very advanced in luatex, but there are still many things to be tested.
 
-Version 3.16 will be released in January 2018. I hope by the middle of that year most of the basic work on complex scripts will be finished. Another task is refactoring (for example, many parts of the ini loader should be rewritten).
+I hope by the middle of 2018 most of the basic work on complex scripts will be finished. Another task is refactoring (for example, many parts of the ini loader should be rewritten).
+
+Note on TeXLive 2018
