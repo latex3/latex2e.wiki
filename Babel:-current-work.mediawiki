@@ -15,6 +15,6 @@ Combining marks are not handled correctly with mapfont. A fix will be released s
 
 '''Note on TeXLive 2018'''
 
-bidi in luatex is broken. L text is rendered in R mode at some places, and hyphens are not taken into account (so that 19-29 is rendered 29-19).
+bidi in luatex is broken. L text is rendered in R mode at some places, and hyphens are not taken into account (so that 19-29 is rendered 29-19). The latest error is due to a new feature in luatex 1.07 and a fix will be available soon.
 
 Unfortunately, it seems the bug in luaotfload, with misplaced kerns in Arabic, has not been fixed :-(.
