@@ -25,7 +25,7 @@ I think it's time to revamp the babel interface to select languages. Currently t
 There is also an experimental \foreignlanguage* for a few lines of “reversed” text (R inside L or L inside R.)
 
 There are two groups performing different tasks:
-# set \language (ie, hyphenation patters): -- 12
+# set \language (ie, hyphenation patterns): -- 12
 # set hyphenmins -- 12
 # write the language to the aux files -- 1
 # switch captions and date -- 1
@@ -40,18 +40,18 @@ make clear this distinction, babel will introduce the concept of locale, which i
 
 3 ways to select a language:
 
-* \textlocale{<lang>}{<text>}. Ensures text mode. Bidi - only text dir.
-* \begin{locale}{<lang>} ... \end{locale}. Just selects the language (also \locale{<lang>}, as command).
-* \setlocale{<lang>} (or \selectlocale, I don’t mind). Only vmode. Bidi - par and text dir.
+* \textlocale{lang}{text}. Ensures text mode. Bidi - only text dir.
+* \begin{locale}{lang} ... \end{locale}. Just selects the language (also \locale{lang}, as command).
+* \setlocale{lang} (or \selectlocale, I don’t mind). Only vmode. Bidi - par and text dir.
 * There must be at least a further level: document (margins and the like) set directly by babel.
 
 Dialects and variants are considered separate locales.
 
 Well, this is the “public” interface, but what exactly do they do? Besides a default (maybe configurable) behaviour, we should be able the decide which features/elements should be selected/switched. This can be accomplished with an optional argument: 
 
-* \textlocale[<options>]{<lang>}{<text>}
-* \begin{locale}[<options>]{<lang>} 
-* \setlocale[<options>]{<lang>}
+* \textlocale[<options>]{lang}{text}
+* \begin{locale}[options]{lang} 
+* \setlocale[options]{lang}
 
 I wouldn’t define language-specific macros like \textenglish, mainly because there isn't a single schema. Some people may prefer, say, \texten, \textengl, \textenUS, etc. However, babel could provide (as option) a few predefined schemas. 
 It’s worth noting no language info is written to the index file. This is clearly an open problem.
