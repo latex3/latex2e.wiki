@@ -35,10 +35,11 @@ There are two groups performing different tasks:
 # set the par direction (and boxes in lua) -- 1
 # ensure hmode (\foreignlanguage)
 
-One of the things I'd like to do is decoupling the language in the babel sense from the language in the TeX sense. To
-make clear this distinction, babel will introduce the concept of locale, which is universally used elsewhere.
+One of the things I'd like to do is decoupling the language in the babel sense from the language in the TeX sense.
 
-3 ways to select a language:
+To make clear this distinction, babel will introduce the concept of locale, which is universally used elsewhere.
+
+So, 3 ways to select a language:
 
 * \textlocale{lang}{text}. Ensures text mode. Bidi - only text dir.
 * \begin{locale}{lang} ... \end{locale}. Just selects the language (also \locale{lang}, as command).
