@@ -1,3 +1,5 @@
+Complex scripts require not only babel but also fontspec, which in turn relies on luaotfload. Unfortunately, at the time of this writing, there are some issues with the latter and its development seems stuck. Here is some remarks based on TeXLive as of August 2018.
+
 ### Arabic
 
 Currently, luaotfload is buggy and Arabic is not supported out of the box. There is a partial fix here:
