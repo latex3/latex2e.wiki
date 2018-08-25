@@ -25,3 +25,7 @@ Most Devanagari fonts work, but you may need to set the OTF language to \texttt{
 ### Thai
 
 Thai fonts works, too, but babel does not handle correctly line breaking (work in progress).
+
+### CJK
+
+Chinese, Japanese, Korean are supported by the font loader, but CJK texts are best set with a dedicated framework (CJK or luatex-ja). However, for a few words in those scripts babel should be fine (justification is not yet implemented, so currently whole paragraphs in CJK are problematic).
