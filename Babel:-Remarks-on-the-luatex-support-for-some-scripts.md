@@ -10,6 +10,8 @@ https://github.com/u-fischer/lua-font-pond/tree/master/texmf/tex/luatex/luaotflo
 
 https://github.com/u-fischer/lua-font-pond/tree/master/texmf/tex/luatex/fontloader-luaotfload
 
+See also the package fontloader-luaotfload.
+
 ### Hebrew
 
 It works, except Niqqud marks, which sometimes are misplaced. (Interestingly, some fonts fail at this respect with xetex, too.)
