@@ -14,6 +14,8 @@ https://github.com/u-fischer/lua-font-pond/tree/master/texmf/tex/luatex/fontload
 
 See also the package fontloader-luaotfload.
 
+To apply the bidi algorithm to a form as similar as possible to the original text, the corresponding callback has higher priority than the font handler. So, the feature ‘anum’ might not work as expected, because the conversion is done _after_ the directions are set, and the directional behavior of 1 and ١ are different. Babel will provide a converter at the correct place.
+
 ### Hebrew
 
 It works, except Niqqud marks, which sometimes are misplaced. (Interestingly, some fonts fail at this respect with xetex, too.)
