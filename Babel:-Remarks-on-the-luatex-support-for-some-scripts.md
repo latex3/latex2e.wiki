@@ -30,4 +30,4 @@ Thai fonts works, too, but babel does not handle correctly line breaking (work i
 
 ### CJK
 
-Chinese, Japanese, Korean are supported by the font loader, but CJK texts are best set with a dedicated framework (CJK or luatex-ja). However, for a few words in those scripts babel should be fine (justification is not yet implemented, so currently whole paragraphs in CJK are problematic).
+Chinese, Japanese, Korean are supported by the font loader, but CJK texts are best set with a dedicated framework (CJK, luatexja, kotex...). However, for a few words in those scripts babel should be fine (justification is not yet implemented, so currently whole paragraphs in CJK are problematic).
