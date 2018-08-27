@@ -22,11 +22,11 @@ It works, except Niqqud marks, which sometimes are misplaced. (Interestingly, so
 
 ### Devanagari
 
-Most Devanagari fonts work, but you may need to set the OTF language to \texttt{deva} (default is \texttt{dev2}; see the manual and [this sample with Ssnskrit](https://github.com/latex3/latex2e/blob/master/required/babel/samples/lua-sanskrit.tex)). Other Indic scripts, however, are still under development.
+Most Devanagari fonts work, but you may need to set the OTF language to `deva` (default is `dev2`); see the manual and [this sample with Sanskrit](https://github.com/latex3/latex2e/blob/master/required/babel/samples/lua-sanskrit.tex)). Other Indic scripts, however, are still under development.
 
 ### Thai
 
-Thai fonts works, too, but babel does not handle correctly line breaking (work in progress).
+Thai works, too, but babel does not handle correctly line breaking (work in progress).
 
 ### CJK
 
