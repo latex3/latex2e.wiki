@@ -8,9 +8,7 @@ https://github.com/latex3/latex2e/blob/master/required/babel/samples/fixarabkern
 
 And also work in progress here:
 
-https://github.com/u-fischer/lua-font-pond/tree/master/texmf/tex/luatex/luaotfload
-
-https://github.com/u-fischer/lua-font-pond/tree/master/texmf/tex/luatex/fontloader-luaotfload
+https://github.com/u-fischer/luaotfload/tree/dev-2.9
 
 See also the package fontloader-luaotfload.
 
