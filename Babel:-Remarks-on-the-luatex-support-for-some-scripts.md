@@ -22,9 +22,14 @@ It works, except Niqqud marks, which sometimes are misplaced. (Interestingly, so
 
 Most Devanagari fonts work, but you may need to set the OTF language to `deva` (default is `dev2`); see the manual and [this sample with Sanskrit](https://github.com/latex3/latex2e/blob/master/required/babel/samples/lua-sanskrit.tex)). Other Indic scripts, however, are still under development.
 
-### Thai
+### Thai, Lao, Khmer
 
-Thai works, too, but babel does not handle correctly line breaking (work in progress).
+Thai works, too (there is a [sample](https://github.com/latex3/latex2e/blob/master/required/babel/samples/lua-thai.tex)), and Lao seems to work, but there are no patterns for the latter. Some quick patterns could help, with something similar to:
+```
+\babelprovide[import,hyphenrules=+]{lao}
+\babelpatterns[lao]{1ດ 1ມ 1ແ 1ອ 1ງ 1ກ 1າ 1​ນ 1ກ 1ງ} % Random
+```
+Khemer doesn't work and clusters are rendered wrongly.
 
 ### CJK
 
