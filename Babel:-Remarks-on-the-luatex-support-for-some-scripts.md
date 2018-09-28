@@ -1,3 +1,5 @@
+**Note: these comments apply to luaotfload 2.8. Current version is 2.9 (2018 Sep 26).**
+
 Complex scripts require not only babel but also fontspec, which in turn relies on luaotfload. Unfortunately, at the time of this writing, there are some issues with the latter. Here are some remarks based on TeXLive as of August 2018 follow:
 
 ### Arabic
