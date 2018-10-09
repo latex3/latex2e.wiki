@@ -13,7 +13,7 @@ It works, except Niqqud marks, which sometimes are misplaced. (Interestingly, so
 
 ### Devanagari
 
-Most Devanagari fonts worked in 2.8, but in version 2.9 Devanagari support was broken. Fortunately, it's fixed on the development version:
+Most Devanagari fonts worked in 2.8, but in version 2.9 Devanagari support was broken. Fortunately, it's fixed in the development version:
 
 https://github.com/u-fischer/luaotfload
 
