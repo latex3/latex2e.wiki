@@ -1,20 +1,11 @@
-**Note: these comments apply to luaotfload 2.8. Current version is 2.9 (2018 Sep 26).**
 
-Complex scripts require not only babel but also fontspec, which in turn relies on luaotfload. Unfortunately, at the time of this writing, there are some issues with the latter. Here are some remarks based on TeXLive as of August 2018 follow:
+Complex scripts require not only babel but also fontspec, which in turn relies on luaotfload. Unfortunately, at the time of this writing, there are some issues with the latter. Here are some remarks based on TeXLive as of October 2018 follow:
 
 ### Arabic
 
-Currently, luaotfload is buggy and Arabic is not supported out of the box. There is a partial fix here:
+luaotfload was buggy, but version 2.9 has fixed the issues
 
-https://github.com/latex3/latex2e/blob/master/required/babel/samples/fixarabkerns.sty
-
-And also work in progress here:
-
-https://github.com/u-fischer/luaotfload/tree/dev-2.9
-
-See also the package fontloader-luaotfload.
-
-To apply the bidi algorithm to a form as similar as possible to the original text, the corresponding callback has higher priority than the font handler. So, the feature ‘anum’ might not work as expected, because the conversion is done _after_ the directions are set, and the directional behavior of 1 and ١ are different. Babel will provide a converter at the correct place.
+To apply the bidi algorithm to a form as similar as possible to the original text, the corresponding bidi callback has higher priority than the font handler. So, the feature ‘anum’ might not work as expected, because the conversion is done _after_ the directions are set, and the directional behavior of 1 and ١ are different. Babel will provide a converter at the correct place.
 
 ### Hebrew
 
@@ -22,7 +13,11 @@ It works, except Niqqud marks, which sometimes are misplaced. (Interestingly, so
 
 ### Devanagari
 
-Most Devanagari fonts work, but you may need to set the OTF language to `deva` (default is `dev2`); see the manual and [this sample with Sanskrit](https://github.com/latex3/latex2e/blob/master/required/babel/samples/lua-sanskrit.tex)). Other Indic scripts, however, are still under development.
+Most Devanagari fonts worked in 2.8, but in version 2.9 Devanagari support was broken. Fortunately, it's fixed on the development version:
+
+https://github.com/u-fischer/luaotfload
+
+You may need to set the OTF language to `deva` (default is `dev2`); see the manual and [this sample with Sanskrit](https://github.com/latex3/latex2e/blob/master/required/babel/samples/lua-sanskrit.tex)). Other Indic scripts, however, are still under development.
 
 ### Thai, Lao, Khmer
 
