@@ -13,9 +13,7 @@ It works, except Niqqud marks, which sometimes are misplaced. (Interestingly, so
 
 ### Devanagari
 
-Most Devanagari fonts worked in 2.8, but in version 2.9 Devanagari support was broken. Fortunately, it's fixed in the development version:
-
-https://github.com/u-fischer/luaotfload
+Most Devanagari fonts worked in 2.8, the main issue being the ‘ra’. In version 2.9 Devanagari support was broken, but fortunately, it's now fixed.
 
 You may need to set the OTF language to `deva` (default is `dev2`); see the manual and [this sample with Sanskrit](https://github.com/latex3/latex2e/blob/master/required/babel/samples/lua-sanskrit.tex)). Other Indic scripts, however, are still under development.
 
