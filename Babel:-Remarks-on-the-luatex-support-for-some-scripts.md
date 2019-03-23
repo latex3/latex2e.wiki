@@ -9,7 +9,7 @@ To apply the bidi algorithm to a form as similar as possible to the original tex
 
 ### Hebrew
 
-It works, except cantillation marks, which sometimes are misplaced (without them Niqqud marks seems to work). Interestingly, some fonts fail at this respect with xetex, too.
+It works, except cantillation marks, which sometimes are misplaced (without them Niqqud marks seem to work). Interestingly, some fonts fail at this respect with xetex, too.
 
 ### Devanagari
 
