@@ -3,15 +3,10 @@ This page will contain some chaotic notes on Babel.
 On the road map:
 
 * non-European numerals. The basic support is finished with 2 macros: \(language)digits{ and \(language)counter. Handling of numerals at the node level in luatex will follow shortly.
-* Thai h&j in luatex
 * Bidi in pdftex (which is, after all, the same as XeTeX) 
 * Bidi layout (lists, footnotes, etc.). Very advanced in luatex, but there are still many things to be tested.
 
 I hope by the middle of 2018 most of the basic work on complex scripts will be finished. Another task is refactoring (for example, many parts of the ini loader should be rewritten).
-
-'''Note on TeXLive 2018'''
-
-Unfortunately, it seems the bug in luaotfload, with misplaced kerns in Arabic, has not been fixed :-(.
 
 '''Notes on a new possible interface for selecting languages'''
 
