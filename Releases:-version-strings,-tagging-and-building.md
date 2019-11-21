@@ -50,3 +50,9 @@ The identifiers are
 When tagging patch levels or pre-releases, we use `-PL<n>` or `-PR<n>` after the ISO date, for example `dev-2020-02-01-PR1` would be the first pre-release of the kernel for an upcoming `2020-02-01` nominal release date.
 
 After pushing the tag to GitHub, Travis-CI will build zip files and send these back to be available as a new release or a pre-release: the latter happens for tags starting `dev-`.
+
+# Releases and pre-releases
+
+When a release of the kernel or a required component is made, it is important that matching pre-release bundles are also made available. The reason is that `latex-dev` is always present in TeX Live and MiKTeX: see https://github.com/latex3/latex2e/issues/214 for more.
+
+When there is no 'current' pre-release (for example, at the point a major release is made), the version string in the `develop` branch should match that in `master`. When there is a 'live' pre-release, the pre-release level will need to be incremented as part of the merge.
