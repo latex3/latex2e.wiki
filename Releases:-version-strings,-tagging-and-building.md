@@ -35,21 +35,22 @@ would tag as pre-release 3 for kernel `2020-02-02`.
 
 # Building releases
 
-Building releases is set up automatically using the Travis-CI system. This is triggered by creating a tag and pushing to GitHub. Git tags start with an identifier then the (nominal) ISO. Thus to create a release of the kernel, on the `master` branch one would use
+Building releases is set up automatically using the Travis-CI system. This is triggered by creating a tag and pushing to GitHub. Git tags start with an identifier then the (nominal) ISO. Thus to create a full release one would use
 ```
+git checkout master && 
 git tag -a -m "" release-<ISO>
 ```
 
-The identifiers are
+By convention, the tag identifiers are
 - `release` A kernel release, which may include the required components
 - `dev` A pre-release: used only on the `develop` branch
-- `amsmath`
-- `graphics`
-- `tools`
+- `amsmath`, `graphics`, `tools` Updating only this required component
+
+Note that all of the code is contained within a single repository, and tagging triggers Travis-CI to build _all_ components (`base`, `amsmath`, `cyrillic`, `graphics`, `tools`). The naming of tags does _not_ influence this at all.
 
 When tagging patch levels or pre-releases, we use `-PL<n>` or `-PR<n>` after the ISO date, for example `dev-2020-02-01-PR1` would be the first pre-release of the kernel for an upcoming `2020-02-01` nominal release date.
 
-After pushing the tag to GitHub, Travis-CI will build zip files and send these back to be available as a new release or a pre-release: the latter happens for tags starting `dev-`.
+After pushing the tag to GitHub, Travis-CI will build zip files and send these back to be available as a new release or a pre-release: the latter happens for tags starting `dev-`. GitHub will always receive a full set of zip files (`base`, `amsmath`, `cyrillic`, `graphics`, `tools`) as the tag applies to the repository _as a whole_: which are to be sent to CTAN will depend on what is actually changed. (Uploads to CTAN are still done manually: the zip files(s) should be downloaded from GitHub then re-uploaded to CTAN in the normal way.)
 
 # Releases and pre-releases
 
