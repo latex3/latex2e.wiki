@@ -48,12 +48,10 @@ The installation procedure then becomes:
     % within latex2e git repository (top-level)
     mkdir -p '~/Dropbox/texmf-dev'
     mkdir -p '~/Library/texlive-dev/2019/texmf-var/'
-    tlmgr conf texmf TEXMFHOME '~/Dropbox/texmf-dev'
-    tlmgr conf texmf TEXMFVAR  '~/Library/texlive-dev/2019/texmf-var/'
+    export TEXMFHOME='~/Dropbox/texmf-dev'
+    export TEXMFVAR='~/Library/texlive-dev/2019/texmf-var/'
     l3build install
     fmtutil-user --cnffile ~/Dropbox/texmf-dev/web2c/fmtutil.cnf --refresh
-    tlmgr conf texmf TEXMFHOME '~/Dropbox/texmf'
-    tlmgr conf texmf TEXMFVAR  '~/Library/texlive/2019/texmf-var/'
 
 Following this, no changes should be apparent when processing documents using `pdflatex-dev`; the CTAN version should still be used.
 
@@ -61,17 +59,10 @@ Using a wrapper for one of the `dev` engines such as the following will use the 
 
     #!/bin/bash
     
-    oldtexmfhome=`kpsewhich -var-value TEXMFHOME`
-    oldtexmfvar=`kpsewhich -var-value TEXMFVAR`
+    export TEXMFHOME='~/Dropbox/texmf-dev'
+    export TEXMFVAR='~/Library/texlive-dev/2019/texmf-var/'
     
-    tlmgr conf texmf TEXMFHOME '~/Dropbox/texmf-dev'
-    tlmgr conf texmf TEXMFVAR  '~/Library/texlive-dev/2019/texmf-var/'
-    
-    /Library/TeX/texbin/lualatex-dev -file-line-error -synctex=1  -shell-escape  "$1"
-    
-    tlmgr conf texmf TEXMFHOME $oldtexmfhome
-    tlmgr conf texmf TEXMFVAR  $oldtexmfvar
-
+    /Library/TeX/texbin/lualatex-dev -file-line-error -synctex=1 "$1"
 
 
 
