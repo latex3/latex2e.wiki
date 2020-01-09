@@ -24,7 +24,7 @@ takes some time if code needs to be tested against both CTAN and ‘live’ code
 
 Most testing that needs to be done will not involve all formats. `fmtutil` can be requested to only regenerate certain formats, or a custom `fmtutil.cnf` file can be written. I have chosen to do the latter:
 
-    fmtutil-user --cnffile ~/Dropbox/texmf-dev/web2c/fmtutil.cnf --refresh
+    fmtutil-user --cnffile ~/texmf-dev/web2c/fmtutil.cnf --refresh
 
 where the CNF file contains:
 
@@ -46,12 +46,12 @@ If we change the value of `TEXMFVAR` before generating the formats, we can then 
 The installation procedure then becomes:
 
     % within latex2e git repository (top-level)
-    mkdir -p '~/Dropbox/texmf-dev'
-    mkdir -p '~/Library/texlive-dev/2019/texmf-var/'
-    export TEXMFHOME='~/Dropbox/texmf-dev'
-    export TEXMFVAR='~/Library/texlive-dev/2019/texmf-var/'
+    mkdir -p '~/texmf-dev'
+    export TEXMFHOME='~/texmf-dev'
     l3build install
-    fmtutil-user --cnffile ~/Dropbox/texmf-dev/web2c/fmtutil.cnf --refresh
+    mkdir -p '~/Library/texlive-dev/texmf-var/'
+    export TEXMFVAR='~/Library/texlive-dev/texmf-var/'
+    fmtutil-user --cnffile ~/texmf-dev/web2c/fmtutil.cnf --refresh
 
 Following this, no changes should be apparent when processing documents using `pdflatex-dev`; the CTAN version should still be used.
 
@@ -59,10 +59,10 @@ Using a wrapper for one of the `dev` engines such as the following will use the 
 
     #!/bin/bash
     
-    export TEXMFHOME='~/Dropbox/texmf-dev'
-    export TEXMFVAR='~/Library/texlive-dev/2019/texmf-var/'
+    export TEXMFHOME='~/texmf-dev'
+    export TEXMFVAR='~/Library/texlive-dev/texmf-var/'
     
     /Library/TeX/texbin/lualatex-dev -file-line-error -synctex=1 "$1"
 
-
+Of course you might choose to put `~/texmf-dev` and '~/Library/texlive-dev/texmf-var/' in different locations. The important thing to check is that they are all consistent.
 
