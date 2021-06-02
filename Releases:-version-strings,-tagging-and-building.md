@@ -26,7 +26,7 @@ l3build tag 2020-02-02:1
 ```
 for patch level one.
 
-When on branches _other than master_, the same format is used to indicate a pre-release level, thus for example 
+When on branches _other than main_, the same format is used to indicate a pre-release level, thus for example 
 ```
 git checkout develop &&
 l3build tag 2020-02-02:3
@@ -37,7 +37,7 @@ would tag as pre-release 3 for kernel `2020-02-02`.
 
 Building releases is set up automatically using the Travis-CI system. This is triggered by creating a tag and pushing to GitHub. Git tags start with an identifier then the (nominal) ISO. Thus to create a full release one would use
 ```
-git checkout master && 
+git checkout main && 
 git tag -a -m "" release-<ISO>
 ```
 
@@ -56,4 +56,4 @@ After pushing the tag to GitHub, Travis-CI will build zip files and send these b
 
 When a release of the kernel or a required component is made, it is important that matching pre-release bundles are also made available. The reason is that `latex-dev` is always present in TeX Live and MiKTeX: see https://github.com/latex3/latex2e/issues/214 for more.
 
-When there is no 'current' pre-release (for example, at the point a major release is made), the version string in the `develop` branch should match that in `master`. When there is a 'live' pre-release, the pre-release level will need to be incremented as part of the merge.
+When there is no 'current' pre-release (for example, at the point a major release is made), the version string in the `develop` branch should match that in `main`. When there is a 'live' pre-release, the pre-release level will need to be incremented as part of the merge.
