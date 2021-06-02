@@ -57,3 +57,43 @@ After pushing the tag to GitHub, Travis-CI will build zip files and send these b
 When a release of the kernel or a required component is made, it is important that matching pre-release bundles are also made available. The reason is that `latex-dev` is always present in TeX Live and MiKTeX: see https://github.com/latex3/latex2e/issues/214 for more.
 
 When there is no 'current' pre-release (for example, at the point a major release is made), the version string in the `develop` branch should match that in `main`. When there is a 'live' pre-release, the pre-release level will need to be incremented as part of the merge.
+
+# Major/patch release check-lists
+
+The following steps need to be completed to carry out a major release of the kernel, committing and pushing only as detailed:
+
+- [ ] Merge the `develop` branch into `main`, correcting any merge conflicts in favour of `develop`, but leaving version
+      strings unchanged on `main`
+- [ ] Check that all tests pass *locally* (*do not* push to origin at this stage)
+- [ ] Manually edit the `changes.txt` files to move the `development branch` notice above the now 'live' changes,
+      amending the merge commit to include this edit (this can be done by committing then rebasing or by amending directly)
+- [ ] Run `l3build tag <ISO>` in `base` and each `required` directory which also has changes - this should be checked
+      from the `changes.txt` files
+- [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
+- [ ] Check that in `ltvers.dtx`, the main version is correct, the patch level is 0 and the development version data is empty
+- [ ] Commit these changes with message `Step release tag`
+- [ ] Tag using `git tag -a -m "" release-<ISO>`
+- [ ] Merge from `main` to `develop`, making sure that the version strings in `ltvers.dtx` are not changed
+- [ ] Update the version strings in develop using `l3build tag <next-ISO>:0` in `base`, `required/amsmath`, `required/graphics`
+      and `required/tools`
+- [ ] Commit these changes with message `Step pre-release tag`
+- [ ] Tag using `git tag -a -m "" dev-<dev-ISO>-0`
+- [ ] Push both `main` and `develop` and tags to origin
+- [ ] Once Travis-CI has build the release, download the main release zip file(s) and use these to upload to CTAN
+- [ ] After a suitable delay, upload the matching `dev` pre-release to CTAN
+
+Patch level releases follow a similar scheme but do not involve merging `develop` into `main` and so are simpler:
+
+- [ ] Run `l3build tag <ISO>:<n>` in `base` and each `required` directory which also has changes - this should be checked
+      from the `changes.txt` files (the value of `<n>` may differ between directories)
+- [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
+- [ ] Commit these changes with message `Step release tag`
+- [ ] Tag using `git tag -a -m "" release-<ISO>:<n>` (where `<n>` is the one for `base`)
+- [ ] Merge from `main` to `develop`, making sure that the version strings in `ltvers.dtx` are not changed
+- [ ] Update the version strings in develop using `l3build tag <next-ISO>:<m>` in `base`, `required/amsmath`, `required/graphics`
+      and `required/tools` (where `<m>` may be greater or equal to `<n>`)
+- [ ] Commit these changes with message `Step pre-release tag`
+- [ ] Tag using `git tag -a -m "" dev-<dev-ISO>-<m>`
+- [ ] Push both `main` and `develop` and tags to origin
+- [ ] Once Travis-CI has build the release, download the main release zip file(s) and use these to upload to CTAN
+- [ ] After a suitable delay, upload the matching `dev` pre-release to CTAN
