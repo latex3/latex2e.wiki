@@ -88,7 +88,7 @@ Patch level releases follow a similar scheme but do not involve merging `develop
       from the `changes.txt` files (the value of `<n>` may differ between directories)
 - [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
 - [ ] Commit these changes with message `Step release tag`
-- [ ] Tag using `git tag -a -m "" release-<ISO>:<n>` (where `<n>` is the one for `base`)
+- [ ] Tag using `git tag -a -m "" release-<ISO>-PL<n>` (where `<n>` is the one for `base`)
 - [ ] Merge from `main` to `develop`, making sure that the version strings in `ltvers.dtx` are not changed
 - [ ] Update the version strings in develop using `l3build tag <next-ISO>:<m>` in `base`, `required/amsmath`, `required/graphics`
       and `required/tools` (where `<m>` may be greater or equal to `<n>`)
