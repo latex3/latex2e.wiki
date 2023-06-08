@@ -71,6 +71,8 @@ The following steps need to be completed to carry out a major release of the ker
       from the `changes.txt` files
 - [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
 - [ ] Check that in `ltvers.dtx`, the main version is correct, the patch level is 0 and the development version data is empty
+- [ ] Re-reun the checks: the release string will cause some to fail (e.g. rollback tests), so will lead to another round
+      of updates
 - [ ] Commit these changes with message `Step release tag`
 - [ ] Tag using `git tag -a -m "" release-<ISO>`
 - [ ] Merge from `main` to `develop`, making sure that the version strings in `ltvers.dtx` are not changed
