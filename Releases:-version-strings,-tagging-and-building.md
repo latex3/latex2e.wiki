@@ -75,10 +75,12 @@ The following steps need to be completed to carry out a major release of the ker
       of updates
 - [ ] Commit these changes with message `Step release tag`
 - [ ] Tag using `git tag -a -m "" release-<ISO>`
-- [ ] Merge from `main` to `develop`, making sure that the version strings in `ltvers.dtx` are not changed
+- [ ] Switch to the `develop` branch
 - [ ] Update the version strings in develop using `l3build tag <next-ISO>:0` in `base`, `required/amsmath`, `required/graphics`
-      and `required/tools`
+      and `required/tools`, checking that `ltvers.dtx` is correct
 - [ ] Commit these changes with message `Step pre-release tag`
+- [ ] Merge from `main` to `develop`, making sure (again) that the version strings in `ltvers.dtx` are not changed and
+      checking and `.tlg` changes that show
 - [ ] Tag using `git tag -a -m "" dev-<dev-ISO>-0`
 - [ ] Push both `main` and `develop` and tags to origin
 - [ ] Once GitHub Actions has build the release, download the main release zip file(s) and use these to upload to CTAN
