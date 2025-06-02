@@ -50,7 +50,7 @@ By convention, the tag identifiers are
 Note that all of the code is contained within a single repository; tagging as `release` or `dev` builds the full set, whereas
 tagging with a name of a `required` part only builds those files.
 
-When tagging patch levels or pre-releases, we use `-PL<n>` (`main`) or `-<n>` (`develop`) after the ISO date, for example `dev-2020-02-01-1` would be the first pre-release of the kernel for an upcoming `2020-02-01` nominal release date.
+When tagging patch levels or pre-releases, we use `:<n>` after the ISO date, for example `dev-2025-11-01:1` would be the first pre-release of the kernel for an upcoming `2025-1-01` nominal release date. (Earlier, we used `-PL<n>` on `main` and `-<n>` on `develop`, but this is then hard to match up with `l3build` tagging!)
 
 After pushing the tag to GitHub, GitHub Actions will build zip files and send these back to be available as a new release or a pre-release: the latter happens for tags starting `dev-`.  (Uploads to CTAN are still done manually: the zip files(s) should be downloaded from GitHub then re-uploaded to CTAN in the normal way.)
 
