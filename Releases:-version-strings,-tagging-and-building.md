@@ -10,7 +10,8 @@ Patch levels (hotfixes to kernel major releases) retain the same nominal date an
 
 ## Required bundles (`latex2/required/...`)
 
-Each release of a bundle (`amsmath`, `cyrillic`, `graphics`, `tools`) is given a version string equal to the release date expressed in ISO format, _e.g._ `2020-02-02`. Patch levels are not used _unless_ there is a direct link to a kernel patch at the same time.
+Each release of a bundle (`amsmath`, _etc._) is given a version string equal to the release date expressed in ISO format, _e.g._ `2020-02-02`. If at all possible, the patch levels here stay in line with the kernel: if we need a patch for one of the `required`
+set without a kernel release, we normally add a letter (so for example `2024-11-01 patch level 1a`).
 
 # Tagging the sources
 
@@ -44,13 +45,14 @@ git tag -a -m "" release-<ISO>
 By convention, the tag identifiers are
 - `release` A kernel release, which may include the required components
 - `dev` A pre-release: used only on the `develop` branch
-- `amsmath`, `graphics`, `tools` Updating only this required component
+- `amsmath`, _etc._ Updating only this required component
 
-Note that all of the code is contained within a single repository, and tagging triggers GitHub Actions to build _all_ components (`base`, `amsmath`, `cyrillic`, `graphics`, `tools`). The naming of tags does _not_ influence this at all.
+Note that all of the code is contained within a single repository; tagging as `release` or `dev` builds the full set, whereas
+tagging with a name of a `required` part only builds those files.
 
 When tagging patch levels or pre-releases, we use `-PL<n>` (`main`) or `-<n>` (`develop`) after the ISO date, for example `dev-2020-02-01-1` would be the first pre-release of the kernel for an upcoming `2020-02-01` nominal release date.
 
-After pushing the tag to GitHub, GitHub Actions will build zip files and send these back to be available as a new release or a pre-release: the latter happens for tags starting `dev-`. GitHub will always receive a full set of zip files (`base`, `amsmath`, `cyrillic`, `graphics`, `tools`) as the tag applies to the repository _as a whole_: which are to be sent to CTAN will depend on what is actually changed. (Uploads to CTAN are still done manually: the zip files(s) should be downloaded from GitHub then re-uploaded to CTAN in the normal way.)
+After pushing the tag to GitHub, GitHub Actions will build zip files and send these back to be available as a new release or a pre-release: the latter happens for tags starting `dev-`.  (Uploads to CTAN are still done manually: the zip files(s) should be downloaded from GitHub then re-uploaded to CTAN in the normal way.)
 
 # Releases and pre-releases
 
@@ -62,25 +64,19 @@ When there is no 'current' pre-release (for example, at the point a major releas
 
 The following steps need to be completed to carry out a major release of the kernel, committing and pushing only as detailed:
 
-- [ ] Merge the `develop` branch into `main`, correcting any merge conflicts in favour of `develop`, but leaving version
-      strings unchanged on `main`
+- [ ] Merge the `develop` branch into `main`, correcting any merge conflicts in favour of `develop`, but setting the patch
+      level on `main` to 0 (the version string will be update from `develop`)
 - [ ] Check that all tests pass *locally* (*do not* push to origin at this stage)
-- [ ] Manually edit the `changes.txt` files to move the `development branch` notice above the now 'live' changes,
-      amending the merge commit to include this edit (this can be done by committing then rebasing or by amending directly)
-- [ ] Run `l3build tag <ISO>` in `base` and each `required` directory which also has changes - this should be checked
-      from the `changes.txt` files
+- [ ] Manually edit the `changes.txt` files to move the `development branch` notice above the now 'live' changes
 - [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
 - [ ] Check that in `ltvers.dtx`, the main version is correct, the patch level is 0 and the development version data is empty
-- [ ] Re-reun the checks: the release string will cause some to fail (e.g. rollback tests), so will lead to another round
-      of updates
-- [ ] Commit these changes with message `Step release tag`
+      (this should be the case, but it is worth checking)
+- [ ] Add the changes to the merge commit
 - [ ] Tag using `git tag -a -m "" release-<ISO>`
 - [ ] Switch to the `develop` branch
-- [ ] Update the version strings in develop using `l3build tag <next-ISO>:0` in `base`, `required/amsmath`, `required/graphics`
-      and `required/tools`, checking that `ltvers.dtx` is correct
-- [ ] Commit these changes with message `Step pre-release tag`
-- [ ] Merge from `main` to `develop`, making sure (again) that the version strings in `ltvers.dtx` are not changed and
-      checking and `.tlg` changes that show
+- [ ] Merge from `main` to `develop`
+- [ ] Update the version strings in develop using `l3build tag <next-ISO>:0` in `base` and the `required` set
+- [ ] Commit these changes with message `Step release tag`
 - [ ] Tag using `git tag -a -m "" dev-<dev-ISO>-0`
 - [ ] Push both `main` and `develop` and tags to origin
 - [ ] Once GitHub Actions has build the release, download the main release zip file(s) and use these to upload to CTAN
