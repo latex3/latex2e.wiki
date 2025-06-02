@@ -46,7 +46,7 @@ By convention, the tag identifiers are
 - `dev` A pre-release: used only on the `develop` branch
 - `amsmath`, `graphics`, `tools` Updating only this required component
 
-Note that all of the code is contained within a single repository, and tagging triggers Travis-CI to build _all_ components (`base`, `amsmath`, `cyrillic`, `graphics`, `tools`). The naming of tags does _not_ influence this at all.
+Note that all of the code is contained within a single repository, and tagging triggers GitHub Actions to build _all_ components (`base`, `amsmath`, `cyrillic`, `graphics`, `tools`). The naming of tags does _not_ influence this at all.
 
 When tagging patch levels or pre-releases, we use `-PL<n>` (`main`) or `-<n>` (`develop`) after the ISO date, for example `dev-2020-02-01-1` would be the first pre-release of the kernel for an upcoming `2020-02-01` nominal release date.
 
