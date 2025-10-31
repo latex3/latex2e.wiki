@@ -50,7 +50,7 @@ By convention, the tag identifiers are
 Note that all of the code is contained within a single repository; tagging as `release` or `dev` builds the full set, whereas
 tagging with a name of a `required` part only builds those files.
 
-When tagging patch levels or pre-releases, we use `:<n>` after the ISO date, for example `dev-2025-11-01:1` would be the first pre-release of the kernel for an upcoming `2025-1-01` nominal release date. (Earlier, we used `-PL<n>` on `main` and `-<n>` on `develop`, but this is then hard to match up with `l3build` tagging!)
+When tagging patch levels `-PL<n>`. while pre-releases use `-<n>` on `develop`. (We cannot use `:<n>` here as it is not allowed as a Git tag.)
 
 After pushing the tag to GitHub, GitHub Actions will build zip files and send these back to be available as a new release or a pre-release: the latter happens for tags starting `dev-`.  (Uploads to CTAN are still done manually: the zip files(s) should be downloaded from GitHub then re-uploaded to CTAN in the normal way.)
 
@@ -66,19 +66,28 @@ The following steps need to be completed to carry out a major release of the ker
 
 - [ ] Merge the `develop` branch into `main`, correcting any merge conflicts in favour of `develop`, but setting the patch
       level on `main` to 0 (the version string will be update from `develop`)
-- [ ] Check that all tests pass *locally* (*do not* push to origin at this stage)
-- [ ] Manually edit the `changes.txt` files to move the `development branch` notice above the now 'live' changes
-- [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
 - [ ] Check that in `ltvers.dtx`, the main version is correct, the patch level is 0 and the development version data is empty
       (this should be the case, but it is worth checking)
-- [ ] Add the changes to the merge commit
+- [ ] Check that all tests pass *locally* (*do not* push to origin at this stage)
+- [ ] Check in the merge
+- [ ] Run `l3build tag <ISO>` in all of `base`, `required/amsmath`, `required/first-aid`, `required/graphics`, `required/latex-lab`, `required/tools`: this updates the README files, _etc._
+- [ ] Manually edit the `changes.txt` files to move the `development branch` notice above the now 'live' changes
+- [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
+- [ ] Commit as 'Step release tag'
+- [ ] Check that the date info is correct in `ltnewsX`, removing the 'draft' notice if required
 - [ ] Tag using `git tag -a -m "" release-<ISO>`
+- [ ] Push everything to GitHub to allow the build to run
 - [ ] Switch to the `develop` branch
 - [ ] Merge from `main` to `develop`
 - [ ] Update the version strings in develop using `l3build tag <next-ISO>:0` in `base` and the `required` set
-- [ ] Commit these changes with message `Step release tag`
+- [ ] Check/save the rollback test file `tlb-release-rollback-<ISO>`
+- [ ] Commit these changes with message 'Step release tag'
+- [ ] Add a new rollback test for `tlb-release-rollback-<next-ISO>`
+- [ ] Commit as 'Add rollback test for next-ISO'
+- [ ] Add an empty LaTeX News source for `ltnewsY`, and update `ltnews.tex` to match
+- [ ] Commit as 'Add stub LaTeX News Y'
 - [ ] Tag using `git tag -a -m "" dev-<dev-ISO>-0`
-- [ ] Push both `main` and `develop` and tags to origin
+- [ ] Push develop to GitHub
 - [ ] Once GitHub Actions has build the release, download the main release zip file(s) and use these to upload to CTAN
 - [ ] After a suitable delay, upload the matching `dev` pre-release to CTAN
 
