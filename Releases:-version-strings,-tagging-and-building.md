@@ -4,7 +4,7 @@ As each part of the core LaTeX2e set up contains multiple files with independent
 
 ## The kernel itself (`latex2e/base`)
 
-Each major kernel release has a nominal date given in ISO format, _e.g._ `2020-02-02`. This is not _necessarily_ the date the release is finalised, but will typically be close to it. In general, we prefer to pick the 1st-of-month unless there is good reason (for example if we are going to release right in the middle of a month).
+Each major kernel release has a nominal date given in ISO format, _e.g._ `2020-02-02`. This is not _necessarily_ the date the release is finalised, but will typically be close to it. In general, we prefer to pick the 1st-of-month unless there is good reason (for example if we are going to release right in the middle of a month or if it makes a good story, as for `2020-02-02`).
 
 Patch levels (hotfixes to kernel major releases) retain the same nominal date and are marked as `patch level`, starting a 1 and incrementing. ('Patch level 0' is the initial major release of a cycle.)
 
@@ -64,17 +64,15 @@ When there is no 'current' pre-release (for example, at the point a major releas
 
 The following steps need to be completed to carry out a major release of the kernel, committing and pushing only as detailed:
 
-- [ ] Merge the `develop` branch into `main`, correcting any merge conflicts in favour of `develop`, but setting the patch
-      level on `main` to 0 (the version string will be update from `develop`)
-- [ ] Check that in `ltvers.dtx`, the main version is correct, the patch level is 0 and the development version data is empty
-      (this should be the case, but it is worth checking)
-- [ ] Check that all tests pass *locally* (*do not* push to origin at this stage)
+- [ ] Merge the `develop` branch into `main`, correcting any merge conflicts in favour of `develop` (`git checkout main && git merge --strategy-option theirs develop`)
+- [ ] Check that in `ltvers.dtx`, the main version is correct, the patch level is 0 and the development version data is empty:
+ this needs a bit of manual editing
 - [ ] Check in the merge
 - [ ] Run `l3build tag <ISO>` in all of `base`, `required/amsmath`, `required/first-aid`, `required/graphics`, `required/latex-lab`, `required/tools`: this updates the README files, _etc._
 - [ ] Manually edit the `changes.txt` files to move the `development branch` notice above the now 'live' changes
 - [ ] Manually edit the `changes.txt` to add the 'release' notice (in the `####` blocks)
-- [ ] Commit as 'Step release tag'
 - [ ] Check that the date info is correct in `ltnewsX`, removing the 'draft' notice if required
+- [ ] Commit as 'Step release tag'
 - [ ] Tag using `git tag -a -m "" release-<ISO>`
 - [ ] Push everything to GitHub to allow the build to run
 - [ ] Switch to the `develop` branch
