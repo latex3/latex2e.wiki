@@ -77,9 +77,9 @@ The following steps need to be completed to carry out a major release of the ker
 - [ ] Switch to the `develop` branch
 - [ ] Merge from `main` to `develop`
 - [ ] Update the version strings in develop using `l3build tag <next-ISO>:0` in `base` and the `required` set
-- [ ] Check/save the rollback test file `tlb-release-rollback-<ISO>`
+- [ ] Check/save the rollback test file `tlb-latexrelease-rollback-<ISO>`
 - [ ] Commit these changes with message 'Step release tag'
-- [ ] Add a new rollback test for `tlb-release-rollback-<next-ISO>`
+- [ ] Add a new rollback test for `tlb-latexrelease-rollback-<next-ISO>`
 - [ ] Commit as 'Add rollback test for next-ISO'
 - [ ] Add an empty LaTeX News source for `ltnewsY`, and update `ltnews.tex` to match
 - [ ] Commit as 'Add stub LaTeX News Y'
