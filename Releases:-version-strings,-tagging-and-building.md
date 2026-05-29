@@ -65,8 +65,7 @@ When there is no 'current' pre-release (for example, at the point a major releas
 The following steps need to be completed to carry out a major release of the kernel, committing and pushing only as detailed:
 
 - [ ] Merge the `develop` branch into `main`, correcting any merge conflicts in favour of `develop` (`git checkout main && git merge --strategy-option theirs develop`)
-- [ ] Check that in `ltvers.dtx`, the main version is correct, the patch level is 0 and the development version data is empty:
- this needs a bit of manual editing
+- [ ] Check that in `ltvers.dtx` the development version data is empty: this needs a bit of manual editing or care when merging
 - [ ] Check in the merge
 - [ ] Run `l3build tag <ISO>` in all of `base`, `required/amsmath`, `required/first-aid`, `required/graphics`, `required/latex-lab`, `required/tools`: this updates the README files, _etc._
 - [ ] Manually edit the `changes.txt` files to move the `development branch` notice above the now 'live' changes
