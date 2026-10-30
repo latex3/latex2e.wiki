@@ -75,7 +75,7 @@ The following steps need to be completed to carry out a major release of the ker
 - [ ] Tag using `git tag -a -m "" release-<ISO>`
 - [ ] Push everything to GitHub to allow the build to run
 - [ ] Switch to the `develop` branch
-- [ ] Merge from `main` to `develop`
+- [ ] Merge from `main` to `develop`, checking that `ltvers.dtx` retains the development branch info, _etc._
 - [ ] Update the version strings in develop using `l3build tag <next-ISO>:0` in `base` and the `required` set
 - [ ] Check/save the rollback test file `tlb-latexrelease-rollback-<ISO>`
 - [ ] Commit these changes with message 'Step release tag'
